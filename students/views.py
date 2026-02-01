@@ -32,7 +32,7 @@ def add_student(request):                             # View to add new student
 def edit_student(request, student_id):                # View to edit student
     student = Student.objects.get(id=student_id)      # Get the student we want to edit
     
-    if request.method == 'POST':                      # If form is submitted
+    if request.method == 'POST':                        # If form is submitted
         # Update student data
         student.roll_no = request.POST['roll_no']
         student.name = request.POST['name']
