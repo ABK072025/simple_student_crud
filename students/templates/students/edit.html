@@ -1,0 +1,17 @@
+<h1>Edit Student</h1>
+<a href="{% url 'home' %}">← Back to Home</a>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <p><strong>Roll Number:</strong><br>
+    <input type="number" name="roll_no" value="{{ student.roll_no }}" required></p>
+    
+    <p><strong>Student Name:</strong><br>
+    <input type="text" name="name" value="{{ student.name }}" required></p>
+    
+    <p><strong>Class:</strong><br>
+    <input type="text" name="student_class" value="{{ student.student_class }}" required></p>
+    
+    <button type="submit">Update Student</button>
+</form>

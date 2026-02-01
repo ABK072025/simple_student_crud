@@ -1,0 +1,37 @@
+<h1>Student Management System</h1>
+
+<h2>All Students</h2>
+
+<p>
+    <a href="{% url 'add' %}">➕ Add New Student</a> | 
+        <a href="{% url 'admin_dashboard' %}">📊 Admin Dashboard</a> | 
+    <a href="/admin/">🔧 Django Admin</a>
+</p>
+
+<ul>
+{% for student in students %}
+    <li>
+        <strong>Roll No:</strong> {{ student.roll_no }}<br>
+        <strong>Name:</strong> {{ student.name }}<br>
+        <strong>Class:</strong> {{ student.student_class }}<br>
+        
+        <a href="{% url 'edit' student.id %}">✏️ Edit</a> | 
+        <a href="{% url 'delete' student.id %}">🗑️ Delete</a>
+        <hr>
+    </li>
+{% empty %}
+    <li>No students found. Add your first student!</li>
+{% endfor %}
+</ul>
+
+<p>Total Students: {{ students|length }}</p>
+
+<h3>About This System:</h3>
+<p>This is a simple CRUD application with:</p>
+<ol>
+    <li><b>C</b>reate - Add new students</li>
+    <li><b>R</b>ead - View all students</li>
+    <li><b>U</b>pdate - Edit student details</li>
+    <li><b>D</b>elete - Remove students</li>
+</ol>
+<p>Plus: Django Admin for advanced management!</p>

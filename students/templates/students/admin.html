@@ -1,0 +1,59 @@
+<h1>📊 Admin Dashboard</h1>
+
+<h2>Student Statistics</h2>
+
+<p><strong>Total Students:</strong> {{ total_students }}</p>
+
+<h3>Students by Class:</h3>
+<ul>
+{% for class_name, count in class_count.items %}
+    <li><strong>{{ class_name }}:</strong> {{ count }} students</li>
+{% endfor %}
+</ul>
+
+<hr>
+
+<h2>All Students</h2>
+<table border="1" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Class</th>
+        <th>Actions</th>
+    </tr>
+    {% for student in students %}
+    <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.roll_no }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.student_class }}</td>
+        <td>
+            <a href="{% url 'edit' student.id %}">Edit</a> | 
+            <a href="{% url 'delete' student.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No students found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<h2>Admin Links</h2>
+<ul>
+    <li><a href="{% url 'home' %}">← Back to Home Page</a></li>
+    <li><a href="/admin/">🔧 Django Admin Panel</a></li>
+    <li><a href="{% url 'add' %}">➕ Add New Student</a></li>
+</ul>
+
+<h3>About Django Admin:</h3>
+<p>The Django Admin is a powerful built-in feature that lets you:</p>
+<ol>
+    <li>View all data in table format</li>
+    <li>Search and filter records</li>
+    <li>Bulk edit and delete</li>
+    <li>Manage users and permissions</li>
+</ol>
